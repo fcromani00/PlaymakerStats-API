@@ -40,9 +40,11 @@ PLAYER_URL = "https://www.playmakerstats.com/player/richard-rios/744267"
 
 @pytest.fixture(autouse=True)
 def clear_cache():
-    main._cache.clear()
+    import scraper
+
+    scraper._cache.clear()
     yield
-    main._cache.clear()
+    scraper._cache.clear()
 
 
 @pytest.fixture

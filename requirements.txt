@@ -3,3 +3,4 @@ uvicorn==0.56.0
 httpx==0.29.0
 beautifulsoup4==4.15.0
 lxml==6.2.1
+mcp==2.3.0
