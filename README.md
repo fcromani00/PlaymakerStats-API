@@ -44,8 +44,50 @@ O projeto usa `vercel.json` e roda como função serverless na Vercel
 4. O resultado fica em cache em memória por 1h (máx. 256 entradas) — o perfil
    de um jogador muda pouco e cada chamada raspava o site de novo.
 
+## Servidor MCP
+
+Além da API REST, o projeto é um servidor MCP (Model Context Protocol):
+qualquer agente de IA pode consultar os dados de jogadores como uma tool.
+
+- **Tool:** `get_player_data(player_page_link)` — os mesmos dados do
+  endpoint REST, a partir do link do perfil no playmakerstats.com.
+
+### Usar localmente (stdio, ex.: Claude Desktop)
+
+```bash
+python mcp_server.py
+```
+
+No `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "playmakerstats": {
+      "command": "/caminho/do/projeto/.venv/bin/python",
+      "args": ["/caminho/do/projeto/mcp_server.py"]
+    }
+  }
+}
+```
+
+### Usar via HTTP (deploy Vercel)
+
+O servidor MCP está montado na própria API, em `/mcp`, com transporte
+Streamable HTTP em modo stateless (cada requisição é independente, o que
+funciona em serverless). Aponte o cliente MCP para:
+
+```
+https://<seu-dominio>/mcp
+```
+
+### Testar o MCP
+
+```bash
+pytest tests/test_mcp.py
+```
+
 ## Próximos passos
 
-- Virar também um servidor MCP: o endpoint `/player` mapeia direto para uma
-  tool `get_player_data`, e dá para somar `search_player` (buscar por nome),
-  estatísticas da temporada e comparação entre jogadores.
+- Somar tools: `search_player` (buscar por nome), estatísticas da temporada
+  e comparação entre jogadores.
